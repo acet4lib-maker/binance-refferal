@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binance South Asia PowerPlay 2026 | Share $2,500,000 in USDT</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F0B90B;
+    --gold-light: #FFD234;
+    --gold-dark: #C99A00;
+    --dark: #181A20;
+    --darker: #0E1015;
+    --card-bg: #1E2028;
+    --card-border: #2A2D35;
+    --white: #FFFFFF;
+    --muted: #8B8FA8;
+    --green: #02C076;
+    --red: #F6465D;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--darker);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── Canvas Background ── */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    background: rgba(14,16,21,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(240,185,11,0.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 1.5px;
+  }
+
+  .nav-logo .b-icon {
+    width: 30px; height: 30px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-logo .b-icon svg { display: block; }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-badge {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--dark);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 110px 20px 80px;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(240,185,11,0.08);
+    border: 1px solid rgba(240,185,11,0.28);
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .hero-eyebrow .pulse-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse-dot 1.6s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.4; transform:scale(0.6); }
+  }
+
+  .hero-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(2rem, 5.5vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.06;
+    max-width: 960px;
+    margin-bottom: 22px;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.5);
+  }
+
+  .hero-title .hl {
+    color: var(--gold);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-title .hl::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    border-radius: 2px;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 44px;
+  }
+
+  /* ── Mystery Ball ── */
+  .ball-wrap {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 50px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .cricket-ball {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%,
+      #ff7070 0%, #cc1111 35%, #880000 65%, #330000 100%);
+    box-shadow:
+      0 0 50px rgba(200,20,20,0.45),
+      0 0 100px rgba(240,185,11,0.15),
+      inset -18px -18px 35px rgba(0,0,0,0.45),
+      inset 10px 10px 20px rgba(255,120,120,0.12);
+    animation: ball-float 3.2s ease-in-out infinite;
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Seam lines */
+  .seam {
+    position: absolute;
+    border: 2px solid rgba(255,215,195,0.38);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .seam-v {
+    width: 90px; height: 170px;
+    top: 10px; left: 50px;
+    border-color: transparent rgba(255,215,195,0.38) transparent rgba(255,215,195,0.38);
+  }
+
+  .seam-h {
+    width: 170px; height: 90px;
+    top: 50px; left: 10px;
+    border-color: rgba(255,215,195,0.38) transparent rgba(255,215,195,0.38) transparent;
+  }
+
+  .ball-wrap:hover .cricket-ball { transform: scale(1.1); }
+
+  @keyframes ball-float {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(3deg); }
+  }
+
+  .ball-reveal {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFE066 0%, #F0B90B 50%, #B88A00 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+    transition: all 0.45s cubic-bezier(.34,1.56,.64,1);
+    pointer-events: none;
+    box-shadow: 0 0 60px rgba(240,185,11,0.7);
+  }
+
+  .ball-reveal.show {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    pointer-events: all;
+  }
+
+  .reveal-amt {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+  }
+
+  .reveal-lbl {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(24,26,32,0.65);
+    margin-top: 2px;
+  }
+
+  .ball-hint {
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.73rem;
+    color: var(--muted);
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── Stats Row ── */
+  .stats-row {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+
+  .stat { text-align: center; }
+  .stat-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+  .stat-div {
+    width: 1px; height: 38px;
+    background: var(--card-border);
+    flex-shrink: 0;
+  }
+
+  /* ── CTA Button ── */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: var(--dark);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 17px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    animation: glow 2.5s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+    transition: left 0.55s ease;
+  }
+
+  .cta-btn:hover::before { left: 100%; }
+  .cta-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 60px rgba(240,185,11,0.65), 0 8px 24px rgba(0,0,0,0.4); }
+  .cta-btn:active { transform: scale(0.97); }
+
+  @keyframes glow {
+    0%,100% { box-shadow: 0 0 28px rgba(240,185,11,0.38), 0 4px 14px rgba(0,0,0,0.3); }
+    50% { box-shadow: 0 0 50px rgba(240,185,11,0.62), 0 6px 20px rgba(0,0,0,0.3); }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 0.67rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2.2s infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(9px); }
+  }
+
+  /* ── Sections ── */
+  .section {
+    padding: 90px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section.wide { max-width: 100%; }
+
+  .s-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .s-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 14px;
+  }
+
+  .s-desc {
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+    font-size: 0.92rem;
+  }
+
+  .deco {
+    width: 56px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+
+  /* ── Trust Cards ── */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .t-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 28px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .t-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .t-card:hover { border-color: rgba(240,185,11,0.3); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
+  .t-card:hover::before { transform: scaleX(1); }
+
+  .t-icon { font-size: 2rem; margin-bottom: 12px; }
+  .t-name { font-family: 'Rajdhani', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+  .t-text { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── Ticker ── */
+  .ticker-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 13px 0;
+    position: relative;
+  }
+
+  .ticker-wrap::before,
+  .ticker-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 90px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .ticker-wrap::before { left: 0; background: linear-gradient(90deg, var(--card-bg), transparent); }
+  .ticker-wrap::after  { right: 0; background: linear-gradient(-90deg, var(--card-bg), transparent); }
+
+  .ticker-badge {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 35s linear infinite;
+  }
+
+  .tick-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 32px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .tick-dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── Prize Cards ── */
+  .prize-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  @media (max-width: 700px) { .prize-grid { grid-template-columns: 1fr; } }
+
+  .p-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 32px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .p-card.featured { border-color: rgba(240,185,11,0.38); background: linear-gradient(140deg, rgba(240,185,11,0.07), var(--card-bg) 60%); }
+  .p-card:hover { transform: translateY(-7px) scale(1.01); box-shadow: 0 28px 55px rgba(0,0,0,0.45), 0 0 30px rgba(240,185,11,0.1); }
+
+  .p-glow {
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(240,185,11,0.13), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .p-tag { display: inline-block; font-size: 0.64rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--dark); background: var(--gold); padding: 3px 10px; border-radius: 20px; margin-bottom: 16px; }
+  .p-name { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+  .p-amount { font-family: 'Rajdhani', sans-serif; font-size: 2.6rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 14px; }
+  .p-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  .p-desc strong { color: var(--gold); }
+
+  /* ── Steps ── */
+  .steps { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+
+  .step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 22px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .step:hover { border-color: rgba(240,185,11,0.28); transform: translateX(7px); }
+
+  .step-n {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--dark);
+    flex-shrink: 0;
+  }
+
+  .step-body h4 { font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+  .step-body p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── Calculator ── */
+  .calc-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .calc-head { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; text-align: center; margin-bottom: 6px; }
+  .calc-sub { text-align: center; color: var(--muted); font-size: 0.83rem; margin-bottom: 36px; }
+
+  .sl-group { margin-bottom: 30px; }
+
+  .sl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .sl-row span { font-size: 0.83rem; color: var(--muted); }
+  .sl-val { font-family: 'Rajdhani', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%; height: 6px;
+    background: var(--card-border);
+    border-radius: 3px;
+    outline: none;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(240,185,11,0.5);
+    transition: transform 0.2s;
+  }
+
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.22); }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 500px) { .results-grid { grid-template-columns: 1fr; } }
+
+  .r-box {
+    background: rgba(240,185,11,0.05);
+    border: 1px solid rgba(240,185,11,0.14);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .r-box.accent { background: rgba(240,185,11,0.11); border-color: rgba(240,185,11,0.3); }
+  .r-lbl { font-size: 0.72rem; color: var(--muted); margin-bottom: 8px; }
+  .r-val { font-family: 'Rajdhani', sans-serif; font-size: 1.9rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .r-sub { font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
+
+  .pool-box {
+    background: rgba(240,185,11,0.04);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 26px;
+  }
+
+  .pool-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.83rem; }
+  .pool-row .hi { color: var(--gold); font-weight: 600; }
+
+  .pool-track { height: 7px; background: var(--card-border); border-radius: 4px; overflow: hidden; }
+  .pool-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); width: 0; transition: width 2.2s cubic-bezier(.25,.46,.45,.94); }
+
+  /* ── Leaderboard ── */
+  .lb-table { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; overflow: hidden; }
+
+  .lb-head, .lb-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 150px;
+    padding: 15px 24px;
+    align-items: center;
+  }
+
+  .lb-head { background: rgba(240,185,11,0.07); border-bottom: 1px solid var(--card-border); font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .lb-row { border-bottom: 1px solid rgba(42,45,53,0.5); transition: background 0.2s; cursor: default; }
+  .lb-row:last-child { border-bottom: none; }
+  .lb-row:hover { background: rgba(240,185,11,0.04); }
+
+  .lb-rank { font-family: 'Rajdhani', sans-serif; font-size: 1.35rem; font-weight: 700; }
+  .r-gold   { color: #FFD700; }
+  .r-silver { color: #C0C0C0; }
+  .r-bronze { color: #CD7F32; }
+
+  .lb-user { display: flex; align-items: center; gap: 12px; }
+
+  .lb-av {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; color: var(--dark);
+    flex-shrink: 0;
+  }
+
+  .lb-name { font-size: 0.9rem; font-weight: 500; }
+  .lb-sub  { font-size: 0.73rem; color: var(--muted); }
+  .lb-prize { text-align: right; }
+  .lb-p-val { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+  .lb-p-sub { font-size: 0.7rem; color: var(--muted); }
+
+  /* ── CTA Section ── */
+  .cta-section {
+    text-align: center;
+    padding: 90px 20px;
+    position: relative;
+  }
+
+  .cta-bg-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 700px; height: 320px;
+    background: radial-gradient(ellipse, rgba(240,185,11,0.11), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cta-inner { max-width: 720px; margin: 0 auto; position: relative; }
+
+  .active-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(2,192,118,0.09);
+    border: 1px solid rgba(2,192,118,0.28);
+    color: var(--green);
+    padding: 6px 16px;
+    border-radius: 24px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  .active-badge .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse-dot 1.4s infinite; }
+
+  /* ── Countdown ── */
+  .countdown {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 36px auto;
+  }
+
+  .t-block { text-align: center; }
+  .t-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    display: block;
+  }
+
+  .t-lbl { font-size: 0.62rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 3px; }
+
+  .t-sep {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    padding-top: 3px;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+
+  .cta-note { margin-top: 16px; font-size: 0.77rem; color: var(--muted); }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--card-border);
+    padding: 48px 20px 36px;
+  }
+
+  .foot { max-width: 900px; margin: 0 auto; text-align: center; }
+  .foot-logo { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--gold); margin-bottom: 20px; }
+
+  .disclaimer {
+    font-size: 0.7rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 820px;
+    margin: 0 auto 24px;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    text-align: left;
+    background: rgba(30,32,40,0.5);
+  }
+
+  .disclaimer strong { color: var(--white); font-size: 0.72rem; }
+
+  .foot-links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 18px; }
+  .foot-link { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .foot-link:hover { color: var(--gold); }
+  .foot-copy { font-size: 0.67rem; color: rgba(139,143,168,0.45); }
+
+  /* ── Scroll fade-in ── */
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.in { opacity: 1; transform: translateY(0); }
+
+  /* ── Mobile ── */
+  @media (max-width: 768px) {
+    nav { padding: 12px 18px; }
+    .nav-badge { display: none; }
+    section.section, .cta-section { padding: 60px 16px; }
+    .calc-card { padding: 24px 18px; }
+    .lb-head, .lb-row { grid-template-columns: 50px 1fr 100px; padding: 13px 16px; }
+    .stats-row { gap: 14px; }
+    .stat-div { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="page">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="b-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M9 1.5L11.25 3.75L9 6L6.75 3.75L9 1.5Z" fill="#181A20"/>
+          <path d="M5.25 5.25L7.5 7.5L5.25 9.75L3 7.5L5.25 5.25Z" fill="#181A20"/>
+          <path d="M12.75 5.25L15 7.5L12.75 9.75L10.5 7.5L12.75 5.25Z" fill="#181A20"/>
+          <path d="M9 10.5L11.25 12.75L9 15L6.75 12.75L9 10.5Z" fill="#181A20"/>
+        </svg>
+      </div>
+      <span>BINANCE</span>
+    </div>
+    <div class="nav-badge">🏏 South Asia PowerPlay 2026</div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">
+      <span class="pulse-dot"></span>
+      Limited Time — Ends May 31, 2026
+    </div>
+
+    <h1 class="hero-title">
+      South Asia PowerPlay 2026:<br>
+      Play Your Season to Share<br>
+      <span class="hl">$2,500,000 in USDT</span>
+    </h1>
+
+    <p class="hero-sub">
+      Invite friends, unlock Mystery Balls, and compete for the biggest 
+      South Asia crypto referral prize pool. Real rewards. Real Binance. Zero middlemen.
+    </p>
+
+    <!-- 3D Mystery Ball -->
+    <div class="ball-wrap" id="ballWrap" onclick="handleBall()">
+      <div class="cricket-ball" id="cBall">
+        <div class="seam seam-v"></div>
+        <div class="seam seam-h"></div>
+      </div>
+      <div class="ball-reveal" id="ballReveal">
+        <div class="reveal-amt" id="revealAmt">$25</div>
+        <div class="reveal-lbl">USDT Voucher</div>
+      </div>
+      <div class="ball-hint">🎯 Tap to preview your Mystery Ball reward</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-val">$2.5M</div>
+        <div class="stat-lbl">Prize Pool</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <div class="stat-val">20×</div>
+        <div class="stat-lbl">Max Balls</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <div class="stat-val">$25</div>
+        <div class="stat-lbl">Per Ball Max</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <div class="stat-val">$10K</div>
+        <div class="stat-lbl">Top Referrer</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <div class="stat-val">$5</div>
+        <div class="stat-lbl">Min Trade</div>
+      </div>
+    </div>
+
+    <a href="https://www.binance.com/referral/mystery-box/powerplay-2026/claim?ref=871412248" class="cta-btn" target="_blank" rel="noopener">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Claim Your Mystery Ball &amp; Start Earning
+    </a>
+
+    <div class="scroll-hint">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Scroll to explore
+    </div>
+  </div>
+
+  <!-- TRUST SECTION -->
+  <section class="section fade-up" style="text-align:center;">
+    <div class="s-tag">Transparency &amp; Legitimacy</div>
+    <div class="deco" style="margin:0 auto 14px;"></div>
+    <h2 class="s-title">How Legit Is This Campaign?</h2>
+    <p class="s-desc" style="margin:0 auto 40px;">
+      Official Binance promotion with full KYC verification, guaranteed 48-hour 
+      reward crediting, and transparent first-come-first-served rules.
+    </p>
+
+    <div class="trust-grid">
+      <div class="t-card">
+        <div class="t-icon">🏦</div>
+        <div class="t-name">Official Binance Promotion</div>
+        <div class="t-text">Run directly on the Binance platform. Rewards deposit into your official Binance Rewards Hub — no third-party wallets or middlemen involved.</div>
+      </div>
+      <div class="t-card">
+        <div class="t-icon">🔐</div>
+        <div class="t-name">KYC Verification Required</div>
+        <div class="t-text">Every participant must pass full KYC verification on Binance. This ensures a fair, bot-free competition where real users benefit.</div>
+      </div>
+      <div class="t-card">
+        <div class="t-icon">⚡</div>
+        <div class="t-name">Credited Within 48 Hours</div>
+        <div class="t-text">After your referral completes a qualifying $5+ trade, your Mystery Ball unlocks and lands in your Rewards Hub within 48 hours.</div>
+      </div>
+      <div class="t-card">
+        <div class="t-icon">📋</div>
+        <div class="t-name">Transparent Rules</div>
+        <div class="t-text">First-come, first-served distribution. Clearly defined prize caps — max 20 balls per user. Full terms published on Binance's official platform.</div>
+      </div>
+    </div>
+
+    <!-- Live Ticker -->
+    <div class="ticker-wrap">
+      <div class="ticker-badge">LIVE FEED</div>
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </section>
+
+  <!-- PRIZE STRUCTURE -->
+  <section class="section fade-up">
+    <div class="s-tag">Prize Structure</div>
+    <div class="deco"></div>
+    <h2 class="s-title">Two Ways to Win Big</h2>
+    <p class="s-desc">Both promotions run simultaneously — stack them to maximize your total earnings before May 31.</p>
+
+    <div class="prize-grid">
+      <div class="p-card featured">
+        <div class="p-glow"></div>
+        <div class="p-tag">Promotion A</div>
+        <div class="p-name">⚡ PowerPlay Mystery Ball</div>
+        <div class="p-amount">Up to $25</div>
+        <div class="p-desc">
+          Invite a friend who completes a $5+ trade and <strong>both of you</strong> unlock a Mystery Ball worth UP TO $25 USDT each. Earn up to 20 balls = up to <strong>$500 USDT from referrals alone</strong>.
+          <br><br>
+          Your invite is genuinely valuable to your friends — they win too.
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-glow"></div>
+        <div class="p-tag">Promotion B</div>
+        <div class="p-name">🎮 PowerPlay Game</div>
+        <div class="p-amount">Up to $25</div>
+        <div class="p-desc">
+          Play the PowerPlay Game to claim Power Packs (Red Packets) worth up to $25 USDT each — no referral required to participate.
+          <br><br>
+          Stack this with Promo A and the <strong>$50,000 Leaderboard Bonus</strong> for maximum earning potential.
+        </div>
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div class="step-body">
+          <h4>Join via Referral Link</h4>
+          <p>Sign up or log in via the referral link below. You must use the Binance App (mobile), not the web interface.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div class="step-body">
+          <h4>Complete KYC Verification</h4>
+          <p>Both you and your referrals must pass Binance's KYC identity verification to become eligible for rewards.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div class="step-body">
+          <h4>Your Friend Completes a $5+ Trade</h4>
+          <p>Each referral who makes a qualifying $5+ trade counts as a successful referral, unlocking a Mystery Ball for both of you.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">4</div>
+        <div class="step-body">
+          <h4>Collect Rewards in Rewards Hub</h4>
+          <p>Mystery Balls are credited to your Rewards Hub within 48 hours of qualification. Open the Binance App to claim your prize.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="section fade-up" style="text-align:center;">
+    <div class="s-tag">Rewards Calculator</div>
+    <div class="deco" style="margin:0 auto 14px;"></div>
+    <h2 class="s-title">Calculate Your Earnings</h2>
+    <p class="s-desc" style="margin:0 auto 40px;">Slide to see how much you could earn based on your network size.</p>
+
+    <div class="calc-card">
+      <div class="calc-head">🧮 Referral Earnings Estimator</div>
+      <div class="calc-sub">Based on official Binance South Asia PowerPlay 2026 data</div>
+
+      <div class="sl-group">
+        <div class="sl-row">
+          <span>Friends Successfully Referred</span>
+          <span class="sl-val" id="frDisplay">5 friends</span>
+        </div>
+        <input type="range" min="1" max="20" value="5" id="frSlider" oninput="calcUpdate()">
+      </div>
+
+      <div class="results-grid">
+        <div class="r-box">
+          <div class="r-lbl">Your Mystery Ball Earnings</div>
+          <div class="r-val" id="rYour">$125</div>
+          <div class="r-sub" id="rYourSub">avg $25/ball × 5 balls</div>
+        </div>
+        <div class="r-box">
+          <div class="r-lbl">Your Friends' Combined Earnings</div>
+          <div class="r-val" id="rFriends">$125</div>
+          <div class="r-sub">they earn Mystery Balls too!</div>
+        </div>
+        <div class="r-box">
+          <div class="r-lbl">Leaderboard Rank Potential</div>
+          <div class="r-val" id="rRank">—</div>
+          <div class="r-sub" id="rRankSub">Invite 10+ for Top 150</div>
+        </div>
+        <div class="r-box accent">
+          <div class="r-lbl">Max You Can Earn (Promo A)</div>
+          <div class="r-val">$500</div>
+          <div class="r-sub">20 balls × $25 USDT max</div>
+        </div>
+      </div>
+
+      <div class="pool-box">
+        <div class="pool-row">
+          <span>$2,500,000 Total Prize Pool</span>
+          <span class="hi">First-come, first-served</span>
+        </div>
+        <div class="pool-track"><div class="pool-fill" id="poolFill"></div></div>
+      </div>
+
+      <a href="https://www.binance.com/referral/mystery-box/powerplay-2026/claim?ref=871412248"
+         class="cta-btn"
+         style="width:100%; justify-content:center; border-radius:14px;"
+         target="_blank" rel="noopener">
+        Join Now — Ends May 31, 2026
+      </a>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="section fade-up">
+    <div class="s-tag">Leaderboard Bonus</div>
+    <div class="deco"></div>
+    <h2 class="s-title">$50,000 Extra for Top Referrers</h2>
+    <p class="s-desc">The more qualified friends you bring in, the higher you rank. Top 150 referrers share an additional $50,000 bonus pool.</p>
+
+    <div class="lb-table">
+      <div class="lb-head">
+        <span>Rank</span><span>Referrer</span><span style="text-align:right;">Prize</span>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank r-gold">🥇 1</div>
+        <div class="lb-user">
+          <div class="lb-av">YOU</div>
+          <div><div class="lb-name">Top Referrer</div><div class="lb-sub">This could be you →</div></div>
+        </div>
+        <div class="lb-prize"><div class="lb-p-val">$10,000</div><div class="lb-p-sub">USDT Voucher</div></div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank r-silver">🥈 2</div>
+        <div class="lb-user">
+          <div class="lb-av" style="background:linear-gradient(135deg,#C0C0C0,#888);">B</div>
+          <div><div class="lb-name">2nd Place</div><div class="lb-sub">Strong performer</div></div>
+        </div>
+        <div class="lb-prize"><div class="lb-p-val">$6,000</div><div class="lb-p-sub">USDT Voucher</div></div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank r-bronze">🥉 3</div>
+        <div class="lb-user">
+          <div class="lb-av" style="background:linear-gradient(135deg,#CD7F32,#8B4513);">C</div>
+          <div><div class="lb-name">3rd Place</div><div class="lb-sub">High performer</div></div>
+        </div>
+        <div class="lb-prize"><div class="lb-p-val">$4,000</div><div class="lb-p-sub">USDT Voucher</div></div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank" style="color:var(--muted);font-size:1rem;">4–10</div>
+        <div class="lb-user">
+          <div class="lb-av" style="background:var(--card-border);">…</div>
+          <div><div class="lb-name">Ranks 4–10</div><div class="lb-sub">Still massive rewards</div></div>
+        </div>
+        <div class="lb-prize"><div class="lb-p-val" style="font-size:1rem;">$1,000–$2,500</div><div class="lb-p-sub">per rank</div></div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank" style="color:var(--muted);font-size:0.9rem;">11–150</div>
+        <div class="lb-user">
+          <div class="lb-av" style="background:var(--card-border);">…</div>
+          <div><div class="lb-name">Ranks 11–150</div><div class="lb-sub">Eligible for bonus pool</div></div>
+        </div>
+        <div class="lb-prize"><div class="lb-p-val" style="font-size:1rem;">$100–$800</div><div class="lb-p-sub">per rank</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <div class="cta-section fade-up">
+    <div class="cta-bg-glow"></div>
+    <div class="cta-inner">
+      <div class="active-badge">
+        <span class="dot"></span>
+        Campaign Active — Limited Balls Remaining
+      </div>
+
+      <h2 class="s-title" style="font-size:clamp(2rem,5vw,3.2rem);">
+        Don't Miss Your Spot in the<br>
+        <span style="color:var(--gold);">PowerPlay Season</span>
+      </h2>
+      <p class="s-desc" style="margin:16px auto 0;">
+        Every day you wait is a Mystery Ball someone else opens. 
+        This campaign is first-come, first-served and closes May 31, 2026.
+      </p>
+
+      <!-- Countdown -->
+      <div class="countdown">
+        <div class="t-block"><span class="t-num" id="tDays">13</span><span class="t-lbl">Days</span></div>
+        <div class="t-sep">:</div>
+        <div class="t-block"><span class="t-num" id="tHours">00</span><span class="t-lbl">Hours</span></div>
+        <div class="t-sep">:</div>
+        <div class="t-block"><span class="t-num" id="tMins">00</span><span class="t-lbl">Minutes</span></div>
+        <div class="t-sep">:</div>
+        <div class="t-block"><span class="t-num" id="tSecs">00</span><span class="t-lbl">Seconds</span></div>
+      </div>
+
+      <a href="https://www.binance.com/referral/mystery-box/powerplay-2026/claim?ref=871412248"
+         class="cta-btn"
+         style="font-size:1.18rem; padding:20px 50px;"
+         target="_blank" rel="noopener">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Claim Your Mystery Ball &amp; Start Earning
+      </a>
+
+      <p class="cta-note">Requires KYC verification · $5 minimum trade · Binance App login</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot">
+      <div class="foot-logo">⚡ BINANCE</div>
+      <div class="disclaimer">
+        <strong>Risk Disclaimer:</strong> Digital asset prices are subject to high market risk and price volatility. The value of your investment may go down or up, and you may not get back the amount invested. Past performance is not a reliable predictor of future performance. You should only invest in products you are familiar with and where you understand the associated risks. You should carefully consider your investment experience, financial situation, investment objectives and risk tolerance and consult an independent financial adviser prior to making any investment. This material should not be construed as financial advice. For more information, see Binance's Terms of Use and Risk Warning.
+        <br><br>
+        <strong>Promotion Terms:</strong> Rewards are issued as USDT token vouchers credited to the Binance Rewards Hub. Promotions are subject to Binance's standard terms and conditions. Distribution is first-come, first-served while supplies last. Campaign valid until May 31, 2026. Full KYC verification required. Minimum $5 qualifying trade required per referral. Maximum 20 Mystery Balls per user per promotion period. Participants must use the official Binance mobile application. Binance reserves the right to disqualify participants found to be engaging in fraudulent activity.
+      </div>
+      <div class="foot-links">
+        <a href="https://www.binance.com/terms" class="foot-link" target="_blank">Terms of Use</a>
+        <a href="https://www.binance.com/privacy" class="foot-link" target="_blank">Privacy Policy</a>
+        <a href="https://www.binance.com/risk-warning" class="foot-link" target="_blank">Risk Warning</a>
+        <a href="https://www.binance.com/support" class="foot-link" target="_blank">Support</a>
+      </div>
+      <p class="foot-copy">© 2026 Binance Holdings Ltd. All rights reserved. This is a promotional referral page for the Binance South Asia PowerPlay 2026 campaign.</p>
+    </div>
+  </footer>
+
+</div><!-- /page -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* =====================================================
+   THREE.JS 3D BACKGROUND
+   ===================================================== */
+(function(){
+  const canvas = document.getElementById('bg-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 9);
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0xffffff, 0.18));
+
+  const goldLight = new THREE.PointLight(0xF0B90B, 2.5, 22);
+  goldLight.position.set(4, 4, 6);
+  scene.add(goldLight);
+
+  const blueLight = new THREE.PointLight(0x1a3aff, 1.2, 16);
+  blueLight.position.set(-5, -3, 3);
+  scene.add(blueLight);
+
+  const rimLight = new THREE.PointLight(0xffffff, 0.5, 12);
+  rimLight.position.set(0, 6, 2);
+  scene.add(rimLight);
+
+  // ── Cricket Ball ──
+  const ballGeo = new THREE.SphereGeometry(1.3, 40, 40);
+  const ballMat = new THREE.MeshPhongMaterial({ color: 0xCC1111, shininess: 90, specular: 0x551111 });
+  const cricketBall = new THREE.Mesh(ballGeo, ballMat);
+  cricketBall.position.set(3.2, 1.2, -1);
+  scene.add(cricketBall);
+
+  // Seam rings on ball
+  const seamMat = new THREE.MeshPhongMaterial({ color: 0xFFCCBB, shininess: 40 });
+  [
+    { rx: 0, ry: Math.PI/6 },
+    { rx: Math.PI/2, ry: Math.PI/4 },
+    { rx: Math.PI/3, ry: -Math.PI/5 },
+  ].forEach(r => {
+    const mesh = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.038, 8, 48), seamMat);
+    mesh.rotation.x = r.rx; mesh.rotation.y = r.ry;
+    cricketBall.add(mesh);
+  });
+
+  // ── Floating USDT Coins ──
+  const coins = [];
+  const coinMat = new THREE.MeshPhongMaterial({ color: 0xF0B90B, shininess: 130, specular: 0xFFE066, emissive: 0x221100 });
+
+  [
+    [-4.5, 2.5, -3], [5, -2.5, -4], [-3.2, -2.8, -2],
+    [5.5, 3.2, -5], [-5.2, 0.5, -3], [2.5, -3.8, -4],
+    [-2.5, 3.6, -5], [6.2, 1.2, -6], [0, 4.5, -4],
+  ].forEach((pos, i) => {
+    const g = new THREE.CylinderGeometry(0.38, 0.38, 0.09, 28);
+    const m = new THREE.Mesh(g, coinMat);
+    m.position.set(...pos);
+    m.rotation.x = Math.PI/2 + (Math.random() * 0.6 - 0.3);
+    m.userData = { sp: 0.28 + Math.random() * 0.45, off: i * 0.75, rs: (Math.random()-0.5) * 0.018 };
+    scene.add(m);
+    coins.push(m);
+  });
+
+  // ── Particle Stars ──
+  const N = 160;
+  const pGeo = new THREE.BufferGeometry();
+  const pPos = new Float32Array(N * 3);
+  for(let i = 0; i < N; i++){
+    pPos[i*3]   = (Math.random() - 0.5) * 24;
+    pPos[i*3+1] = (Math.random() - 0.5) * 24;
+    pPos[i*3+2] = (Math.random() - 0.5) * 10 - 5;
+  }
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const pMat = new THREE.PointsMaterial({ color: 0xF0B90B, size: 0.07, transparent: true, opacity: 0.45 });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  // ── Small stadium arcs ──
+  const arcMat = new THREE.MeshBasicMaterial({ color: 0xF0B90B, wireframe: true, transparent: true, opacity: 0.04 });
+  [-7, 7].forEach(x => {
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.02, 6, 30, Math.PI), arcMat);
+    arc.position.set(x, -2, -6);
+    arc.rotation.z = x > 0 ? -Math.PI/2 : Math.PI/2;
+    scene.add(arc);
+  });
+
+  // ── Animate ──
+  let t = 0;
+  function animate(){
+    requestAnimationFrame(animate);
+    t += 0.007;
+
+    cricketBall.rotation.y += 0.004;
+    cricketBall.rotation.z += 0.0015;
+    cricketBall.position.y = 1.2 + Math.sin(t * 0.65) * 0.28;
+
+    coins.forEach(c => {
+      const ud = c.userData;
+      c.position.y += Math.sin(t * ud.sp + ud.off) * 0.004;
+      c.rotation.z += ud.rs;
+    });
+
+    particles.rotation.y += 0.0004;
+
+    goldLight.position.x = Math.cos(t * 0.35) * 5;
+    goldLight.position.z = Math.sin(t * 0.35) * 4 + 3;
+    goldLight.intensity = 2 + Math.sin(t * 1.1) * 0.6;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // Resize
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // Mouse parallax
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 2;
+    my = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  // Smooth parallax in animate loop
+  const origAnimate = animate;
+  let pax = 0, pay = 0;
+  (function loop(){
+    requestAnimationFrame(loop);
+    pax += (mx * 0.55 - pax) * 0.035;
+    pay += (-my * 0.32 - pay) * 0.035;
+    camera.position.x = pax;
+    camera.position.y = pay;
+  })();
+
+})();
+
+/* =====================================================
+   MYSTERY BALL
+   ===================================================== */
+let ballOpen = false;
+const prizes = [5, 10, 15, 20, 25, 25, 25, 10, 20, 15];
+
+function handleBall(){
+  const reveal = document.getElementById('ballReveal');
+  const amt    = document.getElementById('revealAmt');
+
+  if(ballOpen){
+    reveal.classList.remove('show');
+    ballOpen = false;
+    return;
+  }
+
+  const prize = prizes[Math.floor(Math.random() * prizes.length)];
+  amt.textContent = '$' + prize;
+  reveal.classList.add('show');
+  ballOpen = true;
+}
+
+/* =====================================================
+   CALCULATOR
+   ===================================================== */
+function calcUpdate(){
+  const fr = parseInt(document.getElementById('frSlider').value);
+  document.getElementById('frDisplay').textContent = fr + (fr === 1 ? ' friend' : ' friends');
+
+  const earn = fr * 25;
+  document.getElementById('rYour').textContent = '$' + earn;
+  document.getElementById('rYourSub').textContent = `avg $25/ball × ${fr} ball${fr===1?'':'s'}`;
+  document.getElementById('rFriends').textContent = '$' + earn;
+
+  let rank = '—', hint = 'Invite 10+ for Top 150';
+  if      (fr >= 20) { rank = 'Top 5';   hint = 'You\'re competing for $4,000–$10,000!'; }
+  else if (fr >= 15) { rank = 'Top 50';  hint = 'Leaderboard bonus: $500–$1,000'; }
+  else if (fr >= 10) { rank = 'Top 150'; hint = 'Eligible for leaderboard bonus pool'; }
+  else if (fr >= 5)  { rank = 'Top 300'; hint = 'Invite 5 more to reach Top 150'; }
+
+  document.getElementById('rRank').textContent    = rank;
+  document.getElementById('rRankSub').textContent = hint;
+
+  // Slider fill
+  const pct = (fr - 1) / 19 * 100;
+  const sl = document.getElementById('frSlider');
+  sl.style.background = `linear-gradient(90deg, #F0B90B ${pct}%, #2A2D35 ${pct}%)`;
+}
+
+calcUpdate();
+
+/* =====================================================
+   COUNTDOWN TIMER
+   ===================================================== */
+function tick(){
+  const deadline = new Date('2026-05-31T23:59:59');
+  const now = new Date();
+  const diff = deadline - now;
+
+  if(diff <= 0){
+    document.querySelector('.countdown').innerHTML = '<span style="color:var(--red);font-family:Rajdhani,sans-serif;font-size:1.5rem;font-weight:700;">Campaign Ended</span>';
+    return;
+  }
+
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById('tDays').textContent  = String(d).padStart(2,'0');
+  document.getElementById('tHours').textContent = String(h).padStart(2,'0');
+  document.getElementById('tMins').textContent  = String(m).padStart(2,'0');
+  document.getElementById('tSecs').textContent  = String(s).padStart(2,'0');
+}
+tick();
+setInterval(tick, 1000);
+
+/* =====================================================
+   TICKER
+   ===================================================== */
+(function(){
+  const msgs = [
+    '✅ First successful referral unlocks your Mystery Ball reward',
+    '⏱️ Rewards credited to Rewards Hub within 48 hours of qualification',
+    '🔐 KYC verification required for all participants',
+    '🏆 $10,000 USDT for the #1 leaderboard referrer',
+    '🎯 Maximum 20 Mystery Balls per user this promotion',
+    '💰 Up to $500 USDT from referrals alone + $50K leaderboard bonus',
+    '📱 Must participate via official Binance App — not web browser',
+    '⚡ First-come, first-served — prizes are limited and going fast',
+    '🌏 Exclusive to South Asia region Binance users',
+    '📅 Campaign ends May 31, 2026 — don\'t miss out',
+  ];
+
+  const track = document.getElementById('tickerTrack');
+  [...msgs, ...msgs].forEach(msg => {
+    const d = document.createElement('div');
+    d.className = 'tick-item';
+    d.innerHTML = `<span class="tick-dot"></span><span>${msg}</span>`;
+    track.appendChild(d);
+  });
+})();
+
+/* =====================================================
+   SCROLL ANIMATIONS + POOL BAR
+   ===================================================== */
+let poolDone = false;
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      // Trigger pool bar once
+      if(!poolDone && e.target.querySelector('#poolFill')){
+        poolDone = true;
+        setTimeout(() => { document.getElementById('poolFill').style.width = '71%'; }, 400);
+      }
+    }
+  });
+}, { threshold: 0.13 });
+
+document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
